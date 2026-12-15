@@ -37,6 +37,7 @@ KNOWN_COMPETITIONS = [
 ]
 WANTED_SPRING = ("Premier Spring 2027", "South East Spring 2027")
 COLLECTOR_VERSION = 3
+# Stable daily runs reuse unchanged completed-match player rows from the prior feed.
 
 
 class FeedError(RuntimeError):
