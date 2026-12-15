@@ -3,8 +3,8 @@
   "source": "Squash Wales LeagueMaster public pages",
   "club": "Cardiff Squash & Racketball Club",
   "season": "2026/27",
-  "generated_at": "2026-12-15T14:10:02+00:00",
-  "request_count": 188,
+  "generated_at": "2026-12-15T14:15:48+00:00",
+  "request_count": 186,
   "competitions": [
     {
       "id": "550",
@@ -28,21 +28,21 @@
   "teams": [
     {
       "team": "Cardiff A",
-      "division": "GENERAL Home Login Issues All News Login SELECTED LEAGUE Clubs & Players Teams Divisions Clubs & Players in Current Season Teams in Current Season Teams in: Winter 2026 Season: Premier Winter 2026 Home Team Name Division Abergavenny A Premier 1 View Fixtures/Results Bridgend A Premier 2 View Fixtures/Results Cardiff A Premier 1 View Fixtures/Results David Lloyd Cardiff A Premier 1 View Fixtures/Results Hirwaun A Premier 2 View Fixtures/Results Llandeilo A (withdrawn) Premier 2 View Fixtures/Results Llanelli A Premier 1 View Fixtures/Results Newport A Premier 2 View Fixtures/Results Rhiwbina A Premier 1 View Fixtures/Results Rhiwbina B Premier 2 View Fixtures/Results Rhiwbina C Premier 2 View Fixtures/Results St Mellons A Premier 1 View Fixtures/Results Swansea A Premier 1 View Fixtures/Results Swansea B Premier 2 View Fixtures/Results The Vale A Premier 2 View Fixtures/Results Total Teams: 15 Powered by the League Master League Engine",
-      "team_id": "7",
+      "division": "Premier 1",
+      "team_id": "6",
       "division_id": "6",
       "competition_id": "550",
       "competition_name": "Premier Winter 2026",
-      "url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showteamfixtures?divisionid=6&teamid=7"
+      "url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showteamfixtures?divisionid=6&teamid=6"
     },
     {
       "team": "Cardiff B",
-      "division": "GENERAL Home Login Issues All News Login SELECTED LEAGUE Clubs & Players Teams Divisions Clubs & Players in Current Season Teams in Current Season Teams in: Winter 2026 Season: South East Winter 2026 Home Team Name Division Abergavenny B South East 3 View Fixtures/Results Abergavenny C South East 7 View Fixtures/Results Caldicot A South East 4 View Fixtures/Results Caldicot B South East 7 View Fixtures/Results Cardiff B South East 1 View Fixtures/Results Cardiff C South East 1 View Fixtures/Results Cardiff D South East 3 View Fixtures/Results Cardiff E South East 4 View Fixtures/Results Cardiff F South East 5 View Fixtures/Results Cardiff G South East 6 View Fixtures/Results Cardiff H South East 7 View Fixtures/Results Cardiff Medics A South East 4 View Fixtures/Results Cardiff Medics B South East 7 View Fixtures/Results Cardiff University A South East 2 View Fixtures/Results Cardiff University B South East 7 View Fixtures/Results Cowbridge A South East 1 View Fixtures/Results Cowbridge B South East 2 View Fixtures/Results Cowbridge C South East 4 View Fixtures/Results David Lloyd Cardiff B South East 2 View Fixtures/Results David Lloyd Cardiff C South East 5 View Fixtures/Results David Lloyd Cardiff D South East 6 View Fixtures/Results Llanishen A South East 1 View Fixtures/Results Llanishen B South East 5 View Fixtures/Results Llanishen C South East 6 View Fixtures/Results Llantrisant A South East 1 View Fixtures/Results Llantrisant B South East 3 View Fixtures/Results Llantrisant C South East 4 View Fixtures/Results Llantrisant D South East 5 View Fixtures/Results Merthyr Ladies South East 6 View Fixtures/Results Merthyr Next Generation South East 6 View Fixtures/Results Merthyr Rising Stars South East 7 View Fixtures/Results Monmouth A South East 4 View Fixtures/Results Newport B South East 2 View Fixtures/Results Newport C South East 3 View Fixtures/Results Newport D South East 6 View Fixtures/Results Old Penarthians A (withdrawn) South East 2 View Fixtures/Results Old Penarthians C South East 4 View Fixtures/Results Old Penarthians D (withdrawn) South East 7 View Fixtures/Results Penybont South East 2 View Fixtures/Results Rhiwbina D South East 1 View Fixtures/Results Rhiwbina E South East 2 View Fixtures/Results Rhiwbina F South East 3 View Fixtures/Results Rhiwbina G South East 4 View Fixtures/Results Rhiwbina H South East 5 View Fixtures/Results Rhiwbina I South East 6 View Fixtures/Results Risca A South East 2 View Fixtures/Results Risca B South East 3 View Fixtures/Results Risca C South East 5 View Fixtures/Results Seasiders at Old Pens South East 3 View Fixtures/Results St Mellons B South East 1 View Fixtures/Results St Mellons C South East 5 View Fixtures/Results St Mellons D South East 6 View Fixtures/Results St Mellons E South East 7 View Fixtures/Results UHW A South East 3 View Fixtures/Results UHW B South East 5 View Fixtures/Results Total Teams: 55 Powered by the League Master League Engine",
-      "team_id": "34",
-      "division_id": "10",
+      "division": "South East 1",
+      "team_id": "20",
+      "division_id": "8",
       "competition_id": "551",
       "competition_name": "South East Winter 2026",
-      "url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showteamfixtures?divisionid=10&teamid=34"
+      "url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showteamfixtures?divisionid=8&teamid=20"
     },
     {
       "team": "Cardiff C",
