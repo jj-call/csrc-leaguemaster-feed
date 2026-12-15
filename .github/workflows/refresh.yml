@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -51,4 +53,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/cardiff-league.json
           git commit -m "data: refresh Cardiff LeagueMaster feed"
-          git push
+
+          # The repository may have received a documentation/code commit while this
+          # scheduled job was collecting data. Rebase our data-only commit onto the
+          # latest main branch before pushing.
+          git pull --rebase origin main
+          git push origin HEAD:main
