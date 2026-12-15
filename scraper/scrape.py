@@ -163,34 +163,34 @@ def discover_competitions(lm: LeagueMaster) -> list[dict[str, str]]:
 
 
 def parse_teams(html: str, comp_id: str, comp_name: str) -> list[Team]:
+    """Pair each Cardiff team with its exact fixture link.
+
+    LeagueMaster's table markup can be malformed enough that a parser sees much
+    of the page as one row. The reliable public-page sequence is:
+    Team Name link -> Division link -> View Fixtures/Results link.
+    """
     soup = BeautifulSoup(html, "html.parser")
     teams: list[Team] = []
     seen: set[tuple[str, str]] = set()
 
-    for tr in soup.find_all("tr"):
-        cells = tr.find_all(["td", "th"])
-        if not cells:
+    for fixture_link in soup.find_all("a", href=re.compile(r"showteamfixtures\?", re.I)):
+        href = fixture_link.get("href", "")
+        division_link = fixture_link.find_previous("a", href=True)
+        if division_link is None:
             continue
-        row_text = " ".join(cell_text(c) for c in cells)
-        match = re.search(r"\b(Cardiff\s+[A-H])\b", row_text, re.I)
-        if not match:
+        team_link = division_link.find_previous("a", href=True)
+        if team_link is None:
             continue
-        a = tr.find("a", href=re.compile(r"showteamfixtures\?", re.I))
-        if not a:
+
+        name = normalise_team(cell_text(team_link))
+        if not is_cardiff(name):
             continue
-        href = a.get("href", "")
-        name = normalise_team(match.group(1))
+
+        division = cell_text(division_link).strip()
         key = (name, href)
         if key in seen:
             continue
         seen.add(key)
-
-        division = ""
-        for c in cells:
-            value = cell_text(c)
-            if re.search(r"(Premier|South East)", value, re.I):
-                division = value
-                break
 
         teams.append(Team(
             name=name,
@@ -203,7 +203,6 @@ def parse_teams(html: str, comp_id: str, comp_name: str) -> list[Team]:
         ))
 
     return teams
-
 
 def parse_fixtures(html: str, team: Team) -> list[dict[str, Any]]:
     soup = BeautifulSoup(html, "html.parser")
