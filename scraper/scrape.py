@@ -36,6 +36,7 @@ KNOWN_COMPETITIONS = [
     {"id": "551", "name": "South East Winter 2026", "phase": "Winter 2026"},
 ]
 WANTED_SPRING = ("Premier Spring 2027", "South East Spring 2027")
+COLLECTOR_VERSION = 2
 
 
 class FeedError(RuntimeError):
@@ -102,11 +103,9 @@ def query_param(href: str, key: str) -> str:
 
 def normalise_team(value: str) -> str:
     value = re.sub(r"\s+", " ", value or "").strip()
-    m = re.search(r"\b(Cardiff\s+[A-H])\b", value, re.I)
-    if m:
-        return "Cardiff " + m.group(1).split()[-1].upper()
+    if TEAM_RE.fullmatch(value):
+        return "Cardiff " + value.split()[-1].upper()
     return value
-
 
 def is_cardiff(value: str) -> bool:
     return bool(TEAM_RE.fullmatch(normalise_team(value)))
@@ -182,9 +181,10 @@ def parse_teams(html: str, comp_id: str, comp_name: str) -> list[Team]:
         if team_link is None:
             continue
 
-        name = normalise_team(cell_text(team_link))
-        if not is_cardiff(name):
+        raw_name = re.sub(r"\s+", " ", cell_text(team_link)).strip()
+        if not TEAM_RE.fullmatch(raw_name):
             continue
+        name = normalise_team(raw_name)
 
         division = cell_text(division_link).strip()
         key = (name, href)
@@ -435,9 +435,22 @@ def merge_current_nominations(rows: list[dict[str, Any]]) -> list[dict[str, Any]
     return sorted(current, key=lambda r: (r["team"], r["seed"], r["player"]))
 
 
-def build_feed() -> dict[str, Any]:
+def build_feed(previous: dict[str, Any] | None = None) -> dict[str, Any]:
     lm = LeagueMaster()
     competitions = discover_competitions(lm)
+
+    previous = previous or {}
+    cache_enabled = previous.get("collector_version") == COLLECTOR_VERSION
+    previous_results: dict[tuple[str, str], str] = {}
+    previous_player_rows: dict[tuple[str, str], list[dict[str, Any]]] = {}
+
+    if cache_enabled:
+        for f in previous.get("fixtures", []):
+            previous_results[(str(f.get("competition_id", "")), str(f.get("fixture_id", "")))] = str(f.get("result", ""))
+        for row in previous.get("player_matches", []):
+            key = (str(row.get("competition_id", "")), str(row.get("fixture_id", "")))
+            previous_player_rows.setdefault(key, []).append(row)
+
     all_teams: list[Team] = []
     fixtures_by_key: dict[str, dict[str, Any]] = {}
     nomination_rows: list[dict[str, Any]] = []
@@ -479,9 +492,18 @@ def build_feed() -> dict[str, Any]:
     for fixture in fixtures:
         if not fixture["result"]:
             continue
+
+        cache_key = (str(fixture["competition_id"]), str(fixture["fixture_id"]))
+        cached_rows = previous_player_rows.get(cache_key, [])
+        if cached_rows and previous_results.get(cache_key) == str(fixture["result"]):
+            player_matches.extend(cached_rows)
+            print(f"Fixture {fixture['fixture_id']}: reused {len(cached_rows)} cached Cardiff player appearances")
+            continue
+
         if fixture["competition_id"] != selected_comp:
             lm.switch_competition(fixture["competition_id"])
             selected_comp = fixture["competition_id"]
+
         parsed = parse_player_matches(lm.get(fixture["match_url"]), fixture)
         print(f"Fixture {fixture['fixture_id']}: {len(parsed)} Cardiff player appearances")
         player_matches.extend(parsed)
@@ -517,6 +539,7 @@ def build_feed() -> dict[str, Any]:
 
     return {
         "schema_version": 1,
+        "collector_version": COLLECTOR_VERSION,
         "source": "Squash Wales LeagueMaster public pages",
         "club": "Cardiff Squash & Racketball Club",
         "season": "2026/27",
@@ -550,8 +573,16 @@ def main() -> int:
     parser.add_argument("--output", default="data/cardiff-league.json")
     args = parser.parse_args()
 
+    output = Path(args.output)
+    previous: dict[str, Any] | None = None
+    if output.exists():
+        try:
+            previous = json.loads(output.read_text(encoding="utf-8"))
+        except Exception:
+            previous = None
+
     try:
-        feed = build_feed()
+        feed = build_feed(previous)
     except FeedError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
@@ -559,7 +590,6 @@ def main() -> int:
         print(f"ERROR: unexpected scraper failure: {exc}", file=sys.stderr)
         return 3
 
-    output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     temp = output.with_suffix(output.suffix + ".tmp")
     temp.write_text(json.dumps(feed, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
