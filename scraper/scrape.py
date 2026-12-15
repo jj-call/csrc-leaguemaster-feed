@@ -36,7 +36,7 @@ KNOWN_COMPETITIONS = [
     {"id": "551", "name": "South East Winter 2026", "phase": "Winter 2026"},
 ]
 WANTED_SPRING = ("Premier Spring 2027", "South East Spring 2027")
-COLLECTOR_VERSION = 2
+COLLECTOR_VERSION = 3
 
 
 class FeedError(RuntimeError):
@@ -407,7 +407,15 @@ def parse_player_matches(html: str, fixture: dict[str, Any]) -> list[dict[str, A
                 away_player, values[away_nom_i], home_player, ag, hg, ap, hp, reverse_scores(score_text)
             ))
 
-    return out
+    # LeagueMaster can repeat the same rubber in malformed/duplicated table markup.
+    # Keep one appearance per Cardiff team/player/nomination code for this fixture.
+    unique: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for row in out:
+        player_key = str(row.get("player_id") or row.get("player") or "").strip().lower()
+        key = (str(row.get("team", "")), player_key, str(row.get("nomination_code", "")))
+        if key not in unique:
+            unique[key] = row
+    return list(unique.values())
 
 
 def merge_current_nominations(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
