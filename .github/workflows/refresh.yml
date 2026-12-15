@@ -1,0 +1,54 @@
+name: Refresh Cardiff LeagueMaster feed
+
+on:
+  schedule:
+    # GitHub cron is UTC. This runs once per day.
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scraper/**'
+      - 'requirements.txt'
+      - '.github/workflows/refresh.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leaguemaster-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect public Cardiff league data
+        run: python scraper/scrape.py --output data/cardiff-league.json
+
+      - name: Commit feed only when it changed
+        shell: bash
+        run: |
+          if git diff --quiet -- data/cardiff-league.json; then
+            echo "No feed changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/cardiff-league.json
+          git commit -m "data: refresh Cardiff LeagueMaster feed"
+          git push
