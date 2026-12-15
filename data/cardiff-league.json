@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "status": "waiting_for_first_successful_collection",
+  "source": "Squash Wales LeagueMaster public pages",
+  "club": "Cardiff Squash & Racketball Club",
+  "season": "2026/27",
+  "generated_at": null,
+  "competitions": [],
+  "summary": {},
+  "teams": [],
+  "fixtures": [],
+  "current_nominations": [],
+  "nomination_history_source": [],
+  "player_matches": []
+}
