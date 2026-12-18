@@ -4,8 +4,8 @@
   "source": "Squash Wales LeagueMaster public pages",
   "club": "Cardiff Squash & Racketball Club",
   "season": "2026/27",
-  "generated_at": "2026-12-17T11:52:20+00:00",
-  "request_count": 22,
+  "generated_at": "2026-12-18T11:32:10+00:00",
+  "request_count": 21,
   "competitions": [
     {
       "id": "550",
@@ -21,10 +21,10 @@
   "summary": {
     "teams": 8,
     "fixtures": 104,
-    "completed_fixtures": 100,
-    "upcoming_or_unscored": 4,
+    "completed_fixtures": 101,
+    "upcoming_or_unscored": 3,
     "current_nominations": 64,
-    "player_appearances": 472
+    "player_appearances": 473
   },
   "teams": [
     {
@@ -1509,8 +1509,8 @@
       "division_id": "10",
       "home_team": "Cardiff D",
       "away_team": "Rhiwbina F",
-      "result": "5-18",
-      "games": "1-4",
+      "result": "3-20",
+      "games": "0-5",
       "competition_id": "551",
       "competition_name": "South East Winter 2026",
       "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=10&fixtureid=23836"
@@ -1537,8 +1537,8 @@
       "division_id": "6",
       "home_team": "Cardiff A",
       "away_team": "Llanelli A",
-      "result": "",
-      "games": "",
+      "result": "20-0",
+      "games": "5-0",
       "competition_id": "550",
       "competition_name": "Premier Winter 2026",
       "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=6&fixtureid=23092"
@@ -14296,10 +14296,10 @@
       "result": "Lost",
       "games_won": 1,
       "games_lost": 3,
-      "points_for": 181,
-      "points_against": 234,
-      "game_scores": "11/15 15/9 7/15 9/15 4-2 Tom Murray 6-4 Tai Griffiths 3 1 17/15 15/9 12/15 15/6 4-4 Declan Ollif 7-1 Thomas Selway 0 3 11/15 6/15 10/15 4-5 Paul Drury 7-2 Dai Selway 0 3 3/15 8/15 11/15 4-6 Owen Thomas 7-6 Josh Graham 0 3 12/15 7/15 12/15           Games 4 13     Bonus 0 4     Marker Bonus 1 1     Result 5 18  Report  Report:  Author: Dan Bradford Away Report  Away Report:  Author:  Administrator Notes  Notes: AG2R      Powered by the League Master League Engine",
-      "team_result": "5-18",
+      "points_for": 167,
+      "points_against": 248,
+      "game_scores": "11/15 15/9 7/15 9/15 4-2 Tom Murray 6-4 Tai Griffiths 1 3 15/17 9/15 15/12 6/15 4-4 Declan Ollif 7-1 Thomas Selway 0 3 11/15 6/15 10/15 4-5 Paul Drury 7-2 Dai Selway 0 3 3/15 8/15 11/15 4-6 Owen Thomas 7-6 Josh Graham 0 3 12/15 7/15 12/15           Games 2 15     Bonus 0 4     Marker Bonus 1 1     Result 3 20  Report  Report:  Author: Dan Bradford Away Report  Away Report:  Author:  Administrator Notes  Notes: AG2R      Powered by the League Master League Engine",
+      "team_result": "3-20",
       "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=10&fixtureid=23836"
     },
     {
@@ -14322,7 +14322,7 @@
       "points_for": 27,
       "points_against": 45,
       "game_scores": "11/15 6/15 10/15",
-      "team_result": "5-18",
+      "team_result": "3-20",
       "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=10&fixtureid=23836"
     },
     {
@@ -14345,7 +14345,7 @@
       "points_for": 31,
       "points_against": 45,
       "game_scores": "12/15 7/15 12/15",
-      "team_result": "5-18",
+      "team_result": "3-20",
       "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=10&fixtureid=23836"
     },
     {
@@ -14368,7 +14368,7 @@
       "points_for": 22,
       "points_against": 45,
       "game_scores": "3/15 8/15 11/15",
-      "team_result": "5-18",
+      "team_result": "3-20",
       "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=10&fixtureid=23836"
     },
     {
@@ -14385,13 +14385,13 @@
       "nomination_code": "4-2",
       "nomination_seed": 2,
       "opponent_player": "Tai Griffiths",
-      "result": "Won",
-      "games_won": 3,
-      "games_lost": 1,
-      "points_for": 59,
-      "points_against": 45,
-      "game_scores": "17/15 15/9 12/15 15/6",
-      "team_result": "5-18",
+      "result": "Lost",
+      "games_won": 1,
+      "games_lost": 3,
+      "points_for": 45,
+      "points_against": 59,
+      "game_scores": "15/17 9/15 15/12 6/15",
+      "team_result": "3-20",
       "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=10&fixtureid=23836"
     },
     {
@@ -14508,6 +14508,29 @@
       "game_scores": "15/10 15/9 15/4",
       "team_result": "4-18",
       "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=13&fixtureid=24006"
+    },
+    {
+      "competition_id": "550",
+      "competition_name": "Premier Winter 2026",
+      "fixture_id": "23092",
+      "date": "2026-12-17",
+      "division": "Premier 1",
+      "team": "Cardiff A",
+      "opponent_team": "Llanelli A",
+      "home_away": "Home",
+      "player_id": "4760",
+      "player": "Elliott Morris - Devred",
+      "nomination_code": "1-1",
+      "nomination_seed": 1,
+      "opponent_player": "Declan Cottrell",
+      "result": "Won",
+      "games_won": 3,
+      "games_lost": 0,
+      "points_for": 132,
+      "points_against": 0,
+      "game_scores": "11/0 11/0 11/0 1-3 Nic Birt  (walkover) 3 0 11/0 11/0 11/0 1-4 Oliver Duffett  (walkover) 3 0 11/0 11/0 11/0 1-5 Tom Howells  (walkover) 3 0 11/0 11/0 11/0           Games 15 0     Bonus 4 0     Marker Bonus 1 0     Result 20 0  Report  Report:  Author: Nic birt Away Report  Away Report:  Author:  Administrator Notes  Notes:       Powered by the League Master League Engine",
+      "team_result": "20-0",
+      "match_url": "https://walessquash.leaguemaster.co.uk/cgi-county/icounty.exe/showmatch?divid=6&fixtureid=23092"
     }
   ]
 }
